@@ -11,7 +11,7 @@
 #
 # The repository needs a package-lock.json (`npm ci`) and a `build` script that runs `vite build` (extra
 # arguments are appended, and `--base` must reach vite). The output is dist/, as Vite's default.
-FROM node:26.13.1-alpine3.24@sha256:6bd9ab43c0ec0190ca7b2d193906cb8b7edf6e7f4afa43ddeccd6452710bffb5 AS build
+FROM node:26.15.1-alpine3.24@sha256:dd6f241b9c59c6b93629e3b597f4581a834bce342b9834a68cd6cb264abe113f AS build
 
 WORKDIR /app
 COPY package.json package-lock.json ./
@@ -25,7 +25,7 @@ ENV VITE_GIT_COMMIT=${GIT_COMMIT} \
     VITE_YGG_ENVIRONMENT=${YGG_ENVIRONMENT}
 RUN npm run build -- --base="${PUBLIC_PATH}/"
 
-FROM joseluisq/static-web-server:2.44.3@sha256:ccf2d666ffe5f8ef2ec96bc40f07757605998c04b78f7d8fdb98a584dd4f5717
+FROM joseluisq/static-web-server:2.44.4@sha256:9816c7236b4ff2b591f0866870943efd56887803bf6fd4e7d7195790933b58d9
 
 # Declared again: an argument lives in the stage that declares it.
 ARG PUBLIC_PATH=
